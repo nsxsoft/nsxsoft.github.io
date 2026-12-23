@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="section not-found">
+  <div class="container container-narrow">
+    <p class="eyebrow mono-meta">404</p>
+    <h1 class="page-title">{{ i18n "not_found_title" }}</h1>
+    <p class="page-lead">{{ i18n "not_found_desc" }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ i18n "not_found_home" }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}

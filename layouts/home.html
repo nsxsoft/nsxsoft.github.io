@@ -1,0 +1,85 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">{{ .Params.eyebrow | default (i18n "hero_eyebrow") }}</p>
+    <h1 class="hero-title">{{ .Params.headline | default .Title }}</h1>
+    <p class="hero-lead">{{ .Params.lead | default site.Params.description }}</p>
+    <div class="hero-actions">
+      {{- with site.GetPage "/projects" }}
+      <a class="btn btn-primary" href="{{ .RelPermalink }}">{{ i18n "hero_cta_projects" }}</a>
+      {{- end }}
+      {{- with site.GetPage "/contact" }}
+      <a class="btn btn-secondary" href="{{ .RelPermalink }}">{{ i18n "hero_cta_contact" }}</a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- with .Params.capabilities }}
+<section class="section section-border">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ i18n "section_capabilities" }}</h2>
+        <p class="section-sub">{{ i18n "section_capabilities_sub" }}</p>
+      </div>
+    </div>
+    <div class="capabilities-grid">
+      {{- range $idx, $cap := . }}
+      <div class="capability-item">
+        <span class="capability-index mono-meta">0{{ add $idx 1 }}</span>
+        <h3 class="capability-title">{{ $cap.title }}</h3>
+        <p class="capability-desc">{{ $cap.description }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- $projects := where site.RegularPages "Section" "projects" -}}
+{{- $featured := where $projects "Params.featured" true -}}
+{{- if not $featured }}{{ $featured = first 3 $projects }}{{ end -}}
+{{- if $featured }}
+<section class="section section-border">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ i18n "section_featured_projects" }}</h2>
+        <p class="section-sub">{{ i18n "section_featured_projects_sub" }}</p>
+      </div>
+      {{- with site.GetPage "/projects" }}
+      <a class="text-link" href="{{ .RelPermalink }}">{{ i18n "view_all_projects" }} &rarr;</a>
+      {{- end }}
+    </div>
+    <div class="projects-grid">
+      {{- range first 3 $featured }}
+        {{- partial "project-card.html" . -}}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- $posts := first 4 (where site.RegularPages "Section" "blog") -}}
+{{- if $posts }}
+<section class="section section-border">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ i18n "section_latest_posts" }}</h2>
+        <p class="section-sub">{{ i18n "section_latest_posts_sub" }}</p>
+      </div>
+      {{- with site.GetPage "/blog" }}
+      <a class="text-link" href="{{ .RelPermalink }}">{{ i18n "view_all_posts" }} &rarr;</a>
+      {{- end }}
+    </div>
+    <div class="posts-list">
+      {{- range $posts }}
+        {{- partial "post-row.html" . -}}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

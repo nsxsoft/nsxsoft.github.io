@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="page-article">
+  <div class="container container-narrow">
+    <div class="breadcrumb">
+      {{- with site.GetPage "/blog" }}
+      <a class="text-link" href="{{ .RelPermalink }}">&larr; {{ i18n "back_to_blog" }}</a>
+      {{- end }}
+    </div>
+
+    <header class="page-header">
+      <div class="meta-bar">
+        <time class="mono-meta" datetime="{{ .Date.Format "2006-01-02" }}">
+          {{ .Date | time.Format ":date_long" }}
+        </time>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span class="mono-meta">{{ i18n "reading_time" (dict "Count" .ReadingTime) }}</span>
+      </div>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+      {{- with .GetTerms "tags" }}
+      <ul class="tag-list">
+        {{- range . }}
+        <li><a class="tag-chip tag-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

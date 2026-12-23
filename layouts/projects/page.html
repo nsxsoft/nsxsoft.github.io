@@ -1,0 +1,54 @@
+{{ define "main" }}
+<article class="page-article">
+  <div class="container container-narrow">
+    <div class="breadcrumb">
+      {{- with site.GetPage "/projects" }}
+      <a class="text-link" href="{{ .RelPermalink }}">&larr; {{ i18n "back_to_projects" }}</a>
+      {{- end }}
+    </div>
+
+    <header class="page-header">
+      <div class="meta-bar">
+        {{- with .Params.year }}
+        <span class="mono-meta">{{ . }}</span>
+        {{- end }}
+        {{- with .Params.status }}
+        <span class="status-pill">{{ . }}</span>
+        {{- end }}
+      </div>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+
+      <div class="project-meta-grid">
+        {{- with .Params.stack }}
+        <div>
+          <span class="meta-label">{{ i18n "stack_label" }}</span>
+          <ul class="tag-list">
+            {{- range . }}
+            <li class="tag-chip">{{ . }}</li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+
+        {{- if or .Params.repo .Params.demo }}
+        <div class="project-links">
+          {{- with .Params.repo }}
+          <a class="btn btn-secondary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ i18n "repository_label" }} &nearr;</a>
+          {{- end }}
+          {{- with .Params.demo }}
+          <a class="btn btn-primary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ i18n "live_demo_label" }} &nearr;</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

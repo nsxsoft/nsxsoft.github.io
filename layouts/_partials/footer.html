@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">
+        <span class="brand-name">{{ site.Params.brand | default site.Title }}</span>
+      </a>
+      <p class="footer-tagline">{{ i18n "footer_tagline" }}</p>
+      {{- with site.Params.location }}
+      <p class="footer-meta">{{ . }}</p>
+      {{- end }}
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h3 class="footer-heading">{{ i18n "footer_navigation" }}</h3>
+        <ul class="footer-links">
+          {{- range site.Menus.main }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{{ i18n "footer_connect" }}</h3>
+        <ul class="footer-links">
+          {{- with site.Params.github }}
+          <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          {{- end }}
+          {{- with site.Params.email }}
+          <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+          {{- end }}
+          {{- with site.Home.OutputFormats.Get "rss" }}
+          <li><a href="{{ .RelPermalink }}">RSS</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ now.Format "2006" }} {{ site.Params.brand | default site.Title }}. {{ i18n "footer_rights" }}</p>
+    <p class="footer-mono">nsxsoft.github.io</p>
+  </div>
+</footer>

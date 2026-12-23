@@ -1,0 +1,16 @@
+<article class="post-row">
+  <time class="post-date mono-meta" datetime="{{ .Date.Format "2006-01-02" }}">
+    {{ .Date | time.Format ":date_medium" }}
+  </time>
+  <div class="post-row-body">
+    <h3 class="post-row-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+    {{- with .Description }}
+    <p class="post-row-desc">{{ . }}</p>
+    {{- end }}
+  </div>
+  <div class="post-row-meta">
+    <span class="mono-meta">{{ i18n "reading_time" (dict "Count" .ReadingTime) }}</span>
+  </div>
+</article>

@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    {{- if .Content }}
+    <div class="prose section-intro">{{ .Content }}</div>
+    {{- end }}
+
+    <div class="posts-list">
+      {{- range .Paginator.Pages }}
+        {{- partial "post-row.html" . -}}
+      {{- end }}
+    </div>
+
+    {{- if gt .Paginator.TotalPages 1 }}
+    <nav class="pagination" aria-label="Pagination">
+      {{- if .Paginator.HasPrev }}
+      <a class="btn btn-secondary" href="{{ .Paginator.Prev.URL }}">&larr;</a>
+      {{- end }}
+      <span class="mono-meta">{{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}</span>
+      {{- if .Paginator.HasNext }}
+      <a class="btn btn-secondary" href="{{ .Paginator.Next.URL }}">&rarr;</a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

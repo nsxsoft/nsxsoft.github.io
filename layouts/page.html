@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="page-article">
+  <div class="container container-narrow">
+    <header class="page-header">
+      {{- with .Params.eyebrow }}
+      <p class="eyebrow">{{ . }}</p>
+      {{- end }}
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

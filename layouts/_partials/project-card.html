@@ -1,0 +1,27 @@
+<article class="project-card" data-tags="{{ delimit (apply (.Params.tags | default slice) "urlize" ".") "," }}">
+  <div class="project-card-top">
+    {{- with .Params.year }}
+    <span class="mono-meta">{{ . }}</span>
+    {{- end }}
+    {{- with .Params.status }}
+    <span class="status-pill">{{ . }}</span>
+    {{- end }}
+  </div>
+
+  <h3 class="project-card-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h3>
+
+  <p class="project-card-desc">{{ .Description | default .Summary | plainify }}</p>
+
+  <div class="project-card-footer">
+    {{- with .Params.stack }}
+    <ul class="tag-list" aria-label="{{ i18n "stack_label" }}">
+      {{- range first 4 . }}
+      <li class="tag-chip">{{ . }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <span class="card-arrow" aria-hidden="true">&rarr;</span>
+  </div>
+</article>

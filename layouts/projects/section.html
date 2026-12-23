@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="page-header">
+      {{- with .Params.eyebrow }}
+      <p class="eyebrow">{{ . }}</p>
+      {{- end }}
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    {{- $pages := .RegularPages.ByWeight -}}
+    {{- $allTags := slice -}}
+    {{- range $pages -}}
+      {{- range .Params.tags -}}
+        {{- $allTags = $allTags | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $uniqueTags := $allTags | uniq | sort -}}
+
+    {{- if gt (len $uniqueTags) 1 }}
+    <div class="filter-bar" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-chip is-active" data-filter="all">{{ i18n "filter_all" }}</button>
+      {{- range $uniqueTags }}
+      <button type="button" class="filter-chip" data-filter="{{ . | urlize }}">{{ . }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="projects-grid" id="projects-grid">
+      {{- range $pages }}
+        {{- partial "project-card.html" . -}}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

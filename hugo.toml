@@ -1,0 +1,87 @@
+baseURL = "https://nsxsoft.github.io/"
+title = "NSXSOFT"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableEmoji = false
+timeZone = "America/Toronto"
+
+[pagination]
+  pagerSize = 6
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    tabWidth = 2
+
+[params]
+  brand = "NSXSOFT"
+  email = "contact@nsxsoft.dev"
+  github = "https://github.com/nsxsoft"
+  location = "Montréal, Canada"
+  ogImage = "images/og-default.svg"
+  # Optional: paste your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxxx") to activate direct form submission
+  formspreeEndpoint = ""
+
+[languages]
+  [languages.en]
+    locale = "en-CA"
+    label = "English"
+    weight = 1
+    contentDir = "content/en"
+    title = "NSXSOFT"
+    [languages.en.params]
+      tagline = "Independent Software Engineering Studio"
+      description = "NSXSOFT designs and builds reliable software, developer tools, and fast web platforms with clarity and precision."
+
+    [[languages.en.menus.main]]
+      name = "Projects"
+      pageRef = "/projects"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Blog"
+      pageRef = "/blog"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/about"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 40
+
+  [languages.fr]
+    locale = "fr-CA"
+    label = "Français"
+    weight = 2
+    contentDir = "content/fr"
+    title = "NSXSOFT"
+    [languages.fr.params]
+      tagline = "Studio indépendant d'ingénierie logicielle"
+      description = "NSXSOFT conçoit et développe des logiciels fiables, des outils pour développeurs et des plateformes web rapides avec clarté et précision."
+
+    [[languages.fr.menus.main]]
+      name = "Projets"
+      pageRef = "/projects"
+      weight = 10
+    [[languages.fr.menus.main]]
+      name = "Blogue"
+      pageRef = "/blog"
+      weight = 20
+    [[languages.fr.menus.main]]
+      name = "À propos"
+      pageRef = "/about"
+      weight = 30
+    [[languages.fr.menus.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 40

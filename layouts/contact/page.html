@@ -1,0 +1,87 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="page-header">
+      {{- with .Params.eyebrow }}
+      <p class="eyebrow">{{ . }}</p>
+      {{- end }}
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="page-lead">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    <div class="contact-layout">
+      <div class="contact-form-wrap">
+        {{- $endpoint := site.Params.formspreeEndpoint -}}
+        <form
+          class="contact-form"
+          id="contact-form"
+          data-email="{{ site.Params.email }}"
+          {{- if $endpoint }}
+          action="{{ $endpoint }}"
+          method="POST"
+          {{- else }}
+          action="#"
+          method="GET"
+          {{- end }}
+        >
+          <div class="field-row">
+            <div class="field">
+              <label for="contact-name">{{ i18n "contact_name" }}</label>
+              <input id="contact-name" name="name" type="text" required placeholder="{{ i18n "contact_name_placeholder" }}">
+            </div>
+            <div class="field">
+              <label for="contact-email">{{ i18n "contact_email" }}</label>
+              <input id="contact-email" name="email" type="email" required placeholder="{{ i18n "contact_email_placeholder" }}">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-subject">{{ i18n "contact_subject" }}</label>
+            <input id="contact-subject" name="subject" type="text" required placeholder="{{ i18n "contact_subject_placeholder" }}">
+          </div>
+
+          <div class="field">
+            <label for="contact-message">{{ i18n "contact_message" }}</label>
+            <textarea id="contact-message" name="message" rows="6" required placeholder="{{ i18n "contact_message_placeholder" }}"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">{{ i18n "contact_send" }}</button>
+
+          {{- if not $endpoint }}
+          <p class="form-note">{{ i18n "contact_form_note" }}</p>
+          {{- end }}
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <h2 class="aside-title">{{ i18n "contact_direct_title" }}</h2>
+        <div class="prose aside-content">
+          {{ .Content }}
+        </div>
+        <ul class="contact-channels">
+          {{- with site.Params.email }}
+          <li>
+            <span class="meta-label">Email</span>
+            <a href="mailto:{{ . }}">{{ . }}</a>
+          </li>
+          {{- end }}
+          {{- with site.Params.github }}
+          <li>
+            <span class="meta-label">GitHub</span>
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ strings.TrimPrefix "https://" . }}</a>
+          </li>
+          {{- end }}
+          {{- with site.Params.location }}
+          <li>
+            <span class="meta-label">Location</span>
+            <span>{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+{{ end }}

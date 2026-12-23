@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+    </header>
+    <ul class="tag-list taxonomy-cloud">
+      {{- range .Data.Terms.Alphabetical }}
+      <li>
+        <a class="tag-chip tag-link" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} ({{ .Count }})</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
