@@ -24,7 +24,7 @@ timeZone = "America/Toronto"
 
 [params]
   brand = "NSXSOFT"
-  email = "contact@nsxsoft.dev"
+  email = "nsxsoft@gmail.com"
   github = "https://github.com/nsxsoft"
   location = "Montréal, Canada"
   ogImage = "images/og-default.svg"

@@ -47,7 +47,7 @@
   if (contactForm && contactForm.getAttribute("action") === "#") {
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      var to = contactForm.getAttribute("data-email") || "contact@nsxsoft.dev";
+      var to = contactForm.getAttribute("data-email") || "nsxsoft@gmail.com";
       var name = (document.getElementById("contact-name") || {}).value || "";
       var email = (document.getElementById("contact-email") || {}).value || "";
       var subject = (document.getElementById("contact-subject") || {}).value || "NSXSOFT Inquiry";
