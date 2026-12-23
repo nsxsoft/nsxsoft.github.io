@@ -1,6 +1,6 @@
 baseURL = "https://nsxsoft.github.io/"
 title = "NSXSOFT"
-defaultContentLanguage = "en"
+defaultContentLanguage = "fr"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 enableEmoji = false
@@ -35,7 +35,7 @@ timeZone = "America/Toronto"
   [languages.en]
     locale = "en-CA"
     label = "English"
-    weight = 1
+    weight = 2
     contentDir = "content/en"
     title = "NSXSOFT"
     [languages.en.params]
@@ -62,7 +62,7 @@ timeZone = "America/Toronto"
   [languages.fr]
     locale = "fr-CA"
     label = "Français"
-    weight = 2
+    weight = 1
     contentDir = "content/fr"
     title = "NSXSOFT"
     [languages.fr.params]

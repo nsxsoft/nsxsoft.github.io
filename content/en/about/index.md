@@ -20,4 +20,4 @@ We value clarity over hype. Whether designing a command-line utility, an interna
 - **Web**: Hugo, HTML/CSS, TypeScript, Progressive Enhancement
 - **Delivery**: GitHub Actions, GitHub Pages, reproducible builds
 
-Interested in collaborating or discussing a project? [Get in touch](/contact/).
+Interested in collaborating or discussing a project? [Get in touch](/en/contact/).

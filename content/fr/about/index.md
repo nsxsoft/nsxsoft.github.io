@@ -20,4 +20,4 @@ Nous privilégions la clarté plutôt que les effets de mode. Qu'il s'agisse d'u
 - **Web** : Hugo, HTML/CSS, TypeScript, amélioration progressive
 - **Livraison** : GitHub Actions, GitHub Pages, builds reproductibles
 
-Envie de collaborer ou de discuter d'un projet ? [Écrivez-nous](/fr/contact/).
+Envie de collaborer ou de discuter d'un projet ? [Écrivez-nous](/contact/).

@@ -10,7 +10,7 @@ Start the local Hugo preview server with live reload:
 hugo server -D
 ```
 
-Then open [http://localhost:1313/](http://localhost:1313/) (English) or [http://localhost:1313/fr/](http://localhost:1313/fr/) (French).
+Then open [http://localhost:1313/](http://localhost:1313/) (Français, default) or [http://localhost:1313/en/](http://localhost:1313/en/) (English).
 
 ## Production Build Validation
 

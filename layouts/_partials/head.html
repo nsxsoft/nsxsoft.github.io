@@ -28,8 +28,7 @@
   (function () {
     try {
       var saved = localStorage.getItem("nsx-theme");
-      var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      var theme = saved || preferred;
+      var theme = saved === "light" || saved === "dark" ? saved : "dark";
       document.documentElement.setAttribute("data-theme", theme);
     } catch (e) {}
   })();
